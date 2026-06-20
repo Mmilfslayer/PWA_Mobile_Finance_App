@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Surfaces */
+  --color-bg: #15120F;
+  --color-surface: #1E1A16;
+  --color-surface-raised: #251F19;
+  --color-border: #2E2722;
+  --color-border-soft: #221D18;
+
+  /* Text */
+  --color-text: #F2EDE6;
+  --color-text-muted: #9C9288;
+  --color-text-faint: #6B6258;
+
+  /* Brass / gold accent family */
+  --color-brass: #C9A15F;
+  --color-brass-bright: #E8C77E;
+  --color-brass-dim: #8A6F42;
+
+  /* Semantic */
+  --color-positive: #8FBC8F;
+  --color-positive-bright: #A8D5A8;
+  --color-negative: #E0685C;
+  --color-negative-bright: #EB8478;
+
+  /* Fonts */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overscroll-behavior-y: none;
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Hide scrollbars on horizontal scroll rows while keeping scroll function */
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Brass foil hairline used as a signature accent on key cards */
+.brass-edge {
+  position: relative;
+}
+.brass-edge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brass) 35%, var(--color-brass-bright) 50%, var(--color-brass) 65%, transparent);
+  opacity: 0.7;
+}
+
+/* Visible keyboard focus ring everywhere, accessible */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
